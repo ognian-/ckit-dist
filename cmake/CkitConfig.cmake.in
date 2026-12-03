@@ -1,0 +1,11 @@
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+if(NOT TARGET ogi::core OR NOT TARGET ogi::strict OR NOT TARGET ogi::threading)
+  find_dependency(Ogi CONFIG COMPONENTS core strict threading)
+endif()
+
+include("${CMAKE_CURRENT_LIST_DIR}/CkitTargets.cmake")
+set(Ckit_core_FOUND TRUE)
+set(Ckit_grammar_FOUND TRUE)
+check_required_components(Ckit)

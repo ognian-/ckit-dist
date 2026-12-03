@@ -1,0 +1,4 @@
+add_executable(test_c344_prepared_input
+  tests/c344_prepared_input/test_c344_prepared_input.cpp)
+target_link_libraries(test_c344_prepared_input PRIVATE ckit::core)
+add_test(NAME c344_prepared_input COMMAND test_c344_prepared_input)

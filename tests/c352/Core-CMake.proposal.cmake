@@ -1,0 +1,13 @@
+if(NOT BUILD_TESTING)
+  return()
+endif()
+if(NOT DEFINED CORE352_CORE_TARGET OR NOT DEFINED CORE352_GRAMMAR_TARGET)
+  message(FATAL_ERROR "Set CORE352_CORE_TARGET and CORE352_GRAMMAR_TARGET")
+endif()
+add_executable(core352_structural_groups ${CMAKE_CURRENT_LIST_DIR}/core352_structural_groups.cpp
+  ${CMAKE_CURRENT_LIST_DIR}/allocation_trace.cpp)
+target_compile_features(core352_structural_groups PRIVATE cxx_std_26)
+target_link_libraries(core352_structural_groups PRIVATE ${CORE352_CORE_TARGET} ${CORE352_GRAMMAR_TARGET})
+target_link_options(core352_structural_groups PRIVATE -Wl,--wrap=malloc,--wrap=calloc,--wrap=free)
+add_test(NAME core352_structural_groups COMMAND core352_structural_groups)
+set_tests_properties(core352_structural_groups PROPERTIES RUN_SERIAL TRUE TIMEOUT 120)
