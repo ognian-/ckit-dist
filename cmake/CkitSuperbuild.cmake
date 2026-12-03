@@ -2,7 +2,7 @@ include(ExternalProject)
 
 set(CKIT_LIBOGI_GIT_REPOSITORY "https://github.com/ognian-/ogi-dist.git"
   CACHE STRING "Libogi Git repository used by the bootstrap build")
-set(CKIT_LIBOGI_GIT_TAG "7afca2e37eaa55cc0266063a83e32ddb7b5819d2"
+set(CKIT_LIBOGI_GIT_TAG "3b725ca1df40cf198fb3c95d21a0a399d2197f7f"
   CACHE STRING "Libogi Git revision used by the bootstrap build")
 
 set(_ckit_deps "${CMAKE_CURRENT_BINARY_DIR}/_deps")
